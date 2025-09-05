@@ -237,7 +237,7 @@
     "@types/glob": "^9.0.0",
     "@types/mocha": "^10.0.1",
     "@types/node": "^22.17.0",
-    "@types/vscode": "^1.102.0",
+    "@types/vscode": "^1.99.0",
     "@typescript-eslint/eslint-plugin": "^8.38.0",
     "@typescript-eslint/parser": "^8.38.0",
     "@vscode/test-electron": "^2.5.2",
@@ -267,7 +267,7 @@
   "engines": {
     "node": ">=16.17.0",
     "npm": ">=8.15.0",
-    "vscode": "^1.102.0"
+    "vscode": "^1.99.0"
   },
   "icon": "dist/assets/logo.png"
 }
