@@ -66,6 +66,7 @@ function clientRun(): [LanguageClient, Dove] {
   // 启动客户端，也会启动服务器
   client.start().then(async () => {
     debugVscodeApi('client ready')
+    console.log('yapi2code client ready')
 
     client.onNotification(MAIN_MSG, (data: any) => {
       dove.receiveMessage(data)

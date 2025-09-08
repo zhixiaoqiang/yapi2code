@@ -3,53 +3,64 @@
 // Hover to view descriptions of existing attributes.
 // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
 {
-	"version": "0.2.0",
-	"configurations": [
-		{
-			"type": "node",
-			"request": "attach",
-			"name": "Attach to Server",
-			"port": 6011,
-			"restart": true,
-			"outFiles": ["${workspaceFolder}/dist/**/server.js"],
-			"env": {
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "Attach to Server",
+      "port": 6011,
+      "restart": true,
+      "outFiles": ["${workspaceFolder}/dist/server.js"],
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "./src/*": "${workspaceFolder}/src/server/src/*"
+      },
+      "skipFiles": [
+        "<node_internals>/**",
+        "${workspaceFolder}/node_modules/**"
+      ],
+      "env": {
         "DEBUG": "*"
       }
-		},
-		{
-			"name": "Launch Client",
-			"type": "extensionHost",
-			"request": "launch",
-			"args": [
-				"--extensionDevelopmentPath=${workspaceFolder}"
-			],
-			"sourceMaps": true,
-			"outFiles": [
-				"${workspaceFolder}/dist/**/extension.js"
-			],
-			"preLaunchTask": "${defaultBuildTask}",
-			"env": {
-        "DEBUG": "*"
+    },
+    {
+      "name": "Launch Client",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}"
+      ],
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "./src/*": "${workspaceFolder}/src/*"
       },
-		},
-		{
-			"name": "Extension Tests",
-			"type": "extensionHost",
-			"request": "launch",
-			"args": [
-				"--extensionDevelopmentPath=${workspaceFolder}",
-				"--extensionTestsPath=${workspaceFolder}/out/test/suite/index"
-			],
-			"outFiles": [
-				"${workspaceFolder}/out/**/*.js",
-			],
-			"preLaunchTask": "tasks: watch-tests"
-		}
-	],
-	"compounds": [
-		{
-			"name": "Client + Server",
-			"configurations": ["Launch Client", "Attach to Server"]
-		}
-	]
+      "outFiles": [
+        "${workspaceFolder}/dist/extension.js"
+      ],
+      "preLaunchTask": "${defaultBuildTask}",
+      "env": {
+        "DEBUG": "*"
+      }
+    },
+    {
+      "name": "Extension Tests",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}",
+        "--extensionTestsPath=${workspaceFolder}/out/test/suite/index"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/out/**/*.js"
+      ],
+      "preLaunchTask": "tasks: watch-tests"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Client + Server",
+      "configurations": ["Launch Client", "Attach to Server"]
+    }
+  ]
 }
