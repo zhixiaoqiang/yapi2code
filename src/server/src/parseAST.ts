@@ -42,11 +42,11 @@ import {
   transform,
   visitEachChild,
 } from 'typescript'
-import { YAPI_RESPONSE_NAME, YAPI_RESPONSE_TYPE } from '../../constant/config'
+import { ResponseTypePositionEnum, YAPI_RESPONSE_NAME, YAPI_RESPONSE_TYPE } from '../../constant/config'
 
 type FunctionNode = ArrowFunction | FunctionExpression | FunctionDeclaration
 
-export function getApiPositionList(ast: SourceFile, config?: any) {
+export function getApiPositionList(ast: SourceFile, config?: YapiVSCodeConfig) {
   const result: ApiFunctionStruct[] = []
   // 遍历所有节点 获取位置
   const transformer: TransformerFactory<Node> = (
@@ -73,7 +73,7 @@ export function getApiPositionList(ast: SourceFile, config?: any) {
 }
 
 /** 获取apiNode位置信息和判断结果,用于分析是否需要进行标记 */
-function getApiNode(node: FunctionNode, config?: any): false | FunctionStruct {
+function getApiNode(node: FunctionNode, config?: YapiVSCodeConfig): false | FunctionStruct {
   const result: FunctionStruct = { apiPath: '', requestFn: 'any' }
   // 获取参数节点
   const paramNodes = getTheChildNode(node, isParameter)
@@ -92,7 +92,7 @@ function getApiNode(node: FunctionNode, config?: any): false | FunctionStruct {
   const respIsTyped = getIsReturnType(node as ArrowFunction)
 
   // 若参数和返回值均定义了类型，则不进行标记
-  if (respIsTyped && paramIsTyped) {
+  if ((respIsTyped && paramIsTyped) || config?.responseTypePosition === ResponseTypePositionEnum.NULL) {
     return false
   }
   // 存在参数和返回值未定义类型，读取函数体

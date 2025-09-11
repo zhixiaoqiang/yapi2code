@@ -24,6 +24,8 @@ export enum ResponseTypePositionEnum {
   OUTER_FUNCTION = 'outerFunction',
   /** 类型将会放置在请求方法的泛型中：post<T> */
   FETCH_METHOD_GENERIC = 'fetchMethodGeneric',
+  /** 不进行校验 */
+  NULL = 'null',
 }
 
 export enum ConfigKeyEnum {
@@ -69,58 +71,59 @@ export const DEFAULT_CONFIG: IConfig = {
   [ConfigKeyEnum.RESPONSE_KEY]: ResponseKeyEnum.ALL,
   [ConfigKeyEnum.RESPONSE_CUSTOM_KEY]: ResponseKeyEnum.DATA,
   [ConfigKeyEnum.RESPONSE_TYPE_POSITION]:
-		ResponseTypePositionEnum.OUTER_FUNCTION,
+        ResponseTypePositionEnum.OUTER_FUNCTION,
 }
 
 export const YAPI_RESPONSE_NAME = 'YapiResponse'
 
 export function genConfigTemplate(config: IConfig = DEFAULT_CONFIG) {
   const configTemplate = `module.exports = () => {
-	return {
-		/** 域名：优先取工作区缓存的域名(登录成功的域名) */
-		host: '${config.host}',
-		/** banner 头部内容，可以填写导入的请求实例等 */
-		banner: '${config.banner}',
-		/** 生成 res 包含的属性，默认 all, 可指定为 data、custom
-		 * 'all' | 'data' | 'custom'
-		 */
-		responseKey: '${config.responseKey}',
-		/** 生成 res 指定的属性值，仅当 responseKey 选择 custom 是有效，默认 data, 可指定为任意 key(支持链式：data.result) */
-		responseCustomKey: '${config.responseCustomKey}',
-		/** resDataTypeContent 放置的位置是外层的 Promise<T> 还是作为请求方法的泛型 post<T>
-		 * 'outerFunction' | 'fetchMethodGeneric'
-		 */
-		responseTypePosition: '${config.responseTypePosition}',
-		/** 开启自动格式化 */
-		format: ${config.format},
-		/** 缩进使用 tab，或者 双空格 */
-		useTab: ${config.useTab},
-		/** 自定义生成 request 方法 */${
-      config.genRequest
-        ? `
+    return {
+        /** 域名：优先取工作区缓存的域名(登录成功的域名) */
+        host: '${config.host}',
+        /** banner 头部内容，可以填写导入的请求实例等 */
+        banner: '${config.banner}',
+        /** 生成 res 包含的属性，默认 all, 可指定为 data、custom
+         * 'all' | 'data' | 'custom'
+         */
+        responseKey: '${config.responseKey}',
+        /** 生成 res 指定的属性值，仅当 responseKey 选择 custom 是有效，默认 data, 可指定为任意 key(支持链式：data.result) */
+        responseCustomKey: '${config.responseCustomKey}',
+        /** resDataTypeContent 放置的位置是外层的 Promise<T> 还是作为请求方法的泛型 post<T>
+         * null 不进行校验
+         * 'outerFunction' | 'fetchMethodGeneric' | 'null'
+         */
+        responseTypePosition: '${config.responseTypePosition}',
+        /** 开启自动格式化 */
+        format: ${config.format},
+        /** 缩进使用 tab，或者 双空格 */
+        useTab: ${config.useTab},
+        /** 自定义生成 request 方法 */${
+          config.genRequest
+            ? `
     ${config.genRequest?.toString()}`
-        : `
+            : `
     genRequest(
-			{
-				comment,
-				fnName,
-				IReqTypeName,
-				IResTypeName,
-				requestMethod,
-				apiPath,
-			},
-			data
-		) {
+            {
+                comment,
+                fnName,
+                IReqTypeName,
+                IResTypeName,
+                requestMethod,
+                apiPath,
+            },
+            data
+        ) {
       const params = IReqTypeName ? \`data: \${IReqTypeName}\` : ''
       const dataContent = IResTypeName ? 'data' : ''
-			return (
-				\`\\n\${comment}\\n
+            return (
+                \`\\n\${comment}\\n
 export async function \${fnName}(\${params}) {
   return request.\${requestMethod}<\${IResTypeName}>('\${apiPath}', '\${dataContent}')
 }\`
-			)
-		}`
-    }}
+            )
+        }`
+        }}
 }`
 
   return configTemplate
