@@ -1,25 +1,25 @@
 {
-	"compilerOptions": {
+  "compilerOptions": {
+    "target": "ESNext",
     "jsx": "react",
-		"module": "ESNext",
-		"target": "ESNext",
-		"outDir": "dist",
-		"moduleResolution": "Node",
-		"lib": [
-			"ESNext",
-			"dom"
-		],
-		"sourceMap": true,
-		"rootDir": "src",
-		"allowSyntheticDefaultImports": true, 
-		"strict": true,
-		"baseUrl": ".",
-		"paths": {
-			"@/*": ["./src/*"]
-		}
-	},
-	"exclude": [
-		"node_modules",
-		".vscode-test"
-	]
+    "lib": [
+      "ESNext",
+      "dom"
+    ],
+    "baseUrl": ".",
+    "rootDir": "src",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "strict": true,
+    "outDir": "dist",
+    "sourceMap": true,
+    "allowSyntheticDefaultImports": true
+  },
+  "exclude": [
+    "node_modules",
+    ".vscode-test"
+  ]
 }

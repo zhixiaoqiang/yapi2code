@@ -1,18 +1,18 @@
 {
-	"name": "lsp-yapi-to-code-server",
-	"version": "1.0.0",
-	"description": "yapi to code of a language server in node.",
-	"license": "MIT",
-	"scripts": {
-		"build": "rspack build",
-		"start": "rspack build --watch true"
-	},
-	"dependencies": {
-		"typescript": "^5.8.3",
-		"vscode-languageserver": "^9.0.1",
-		"vscode-languageserver-textdocument": "^1.0.12"
-	},
-	"engines": {
-		"node": "*"
-	}
+  "name": "lsp-yapi-to-code-server",
+  "version": "1.0.0",
+  "description": "yapi to code of a language server in node.",
+  "license": "MIT",
+  "scripts": {
+    "build": "rspack build",
+    "start": "rspack build --watch true"
+  },
+  "dependencies": {
+    "typescript": "^5.8.3",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  },
+  "engines": {
+    "node": "*"
+  }
 }
