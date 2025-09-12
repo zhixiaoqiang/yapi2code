@@ -46,7 +46,7 @@ import { ResponseTypePositionEnum, YAPI_RESPONSE_NAME, YAPI_RESPONSE_TYPE } from
 
 type FunctionNode = ArrowFunction | FunctionExpression | FunctionDeclaration
 
-export function getApiPositionList(ast: SourceFile, config?: YapiVSCodeConfig) {
+export function getApiPositionList(ast: SourceFile, config?: YapiConfig) {
   const result: ApiFunctionStruct[] = []
   // 遍历所有节点 获取位置
   const transformer: TransformerFactory<Node> = (
@@ -73,10 +73,12 @@ export function getApiPositionList(ast: SourceFile, config?: YapiVSCodeConfig) {
 }
 
 /** 获取apiNode位置信息和判断结果,用于分析是否需要进行标记 */
-function getApiNode(node: FunctionNode, config?: YapiVSCodeConfig): false | FunctionStruct {
+function getApiNode(node: FunctionNode, config?: YapiConfig): false | FunctionStruct {
   const result: FunctionStruct = { apiPath: '', requestFn: 'any' }
   // 获取参数节点
   const paramNodes = getTheChildNode(node, isParameter)
+
+  console.log('=======> config?.responseTypePosition:', config?.responseTypePosition)
 
   // 参数大于一的时候不是个正常的接口传参，所以直接返回
   if (paramNodes.length > 1) {

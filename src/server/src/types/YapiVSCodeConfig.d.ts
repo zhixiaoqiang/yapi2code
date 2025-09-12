@@ -1,5 +1,5 @@
 /** Yapi2Code配置文件类型 */
-type YapiVSCodeConfig = {
+type YapiConfig = {
     /** 补全返回类型 */
     responseType?: 'methodGeneric' | '';
     /** 

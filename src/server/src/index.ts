@@ -6,7 +6,6 @@ import type {
   InitializeParams,
   InitializeResult,
 } from 'vscode-languageserver/node'
-import type { YapiVSCodeConfig } from '../../utils/types'
 
 import type { ApiFunctionStruct, ImportPositionInfo } from './types'
 import { TextDocument } from 'vscode-languageserver-textdocument'
@@ -47,6 +46,8 @@ connection.onInitialize((params: InitializeParams) => {
   hasConfigurationCapability = !!(
     capabilities.workspace && !!capabilities.workspace.configuration
   )
+
+  console.log('=======> hasConfigurationCapability:', hasConfigurationCapability)
 
   const hasCodeActionLiteralsCapability = !!(
     capabilities.textDocument
@@ -126,11 +127,11 @@ documents.onDidChangeContent((change) => {
 })
 
 // 设置
-const defaultSettings: YapiVSCodeConfig = { responseType: '' }
-let globalSettings: YapiVSCodeConfig = defaultSettings
+const defaultSettings: YapiConfig = { responseType: '' }
+let globalSettings: YapiConfig = defaultSettings
 
 // Cache the settings of all open documents
-const documentSettings: Map<string, Thenable<YapiVSCodeConfig>> = new Map()
+const documentSettings: Map<string, Thenable<YapiConfig>> = new Map()
 
 connection.onDidChangeConfiguration((change) => {
   if (hasConfigurationCapability) {
@@ -140,14 +141,14 @@ connection.onDidChangeConfiguration((change) => {
   else {
     console.log(change.settings, 'change.settings')
 
-    globalSettings = <YapiVSCodeConfig>(change.settings.yapi || defaultSettings)
+    globalSettings = <YapiConfig>(change.settings.yapi || defaultSettings)
   }
 
   // Revalidate all open text documents
   documents.all().forEach(validateTextDocument)
 })
 
-function getDocumentSettings(resource: string): Thenable<YapiVSCodeConfig> {
+function getDocumentSettings(resource: string): Thenable<YapiConfig> {
   if (!hasConfigurationCapability) {
     return Promise.resolve(globalSettings)
   }
@@ -158,6 +159,7 @@ function getDocumentSettings(resource: string): Thenable<YapiVSCodeConfig> {
       scopeUri: resource,
       section: 'yapi',
     })
+    // result = getConfiguration()
     documentSettings.set(resource, result)
   }
   return result
@@ -303,12 +305,13 @@ function getSubName(diagMap: any, name: string, init = 1): string {
 }
 
 /** 保存获取接口列表进行校验 */
-dove.subscribe(MsgType.API_FILE_HANDLER, async (apiFileList: any) => {
+dove.subscribe(MsgType.API_FILE_HANDLER, async (apiFileList: string[]) => {
   console.log('保存获取接口列表进行校验')
   const results = await Promise.all(
-    apiFileList?.map(async (file: string) => {
+    apiFileList?.map(async (file) => {
       // 获取项目yapi配置
       const yapiConfig = await getDocumentSettings(file)
+      console.log('=======> yapiConfig API_FILE_HANDLER:', file, yapiConfig)
       const text = await loadFile(file?.replace('file://', ''))
 
       // 生成抽象语法树 AST

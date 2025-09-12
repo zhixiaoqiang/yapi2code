@@ -2,10 +2,6 @@ export enum Client_Server_MsgTYpe {
   GIVE_INFO_FROM_PATH__SERVER = 'GIVE_INFO_FROM_PATH__SERVER',
 }
 
-export interface YapiVSCodeConfig {
-  responseType?: 'methodGeneric' | ''
-}
-
 export type ApiTypeList = {
   uri: string
   apiFnList: {
