@@ -17,4 +17,9 @@ export default antfu({
     'unused-imports/no-unused-vars': 1,
     'no-eval': 1,
   },
+}, {
+  files: ['package.json'],
+  rules: {
+    'jsonc/sort-keys': 0,
+  },
 })

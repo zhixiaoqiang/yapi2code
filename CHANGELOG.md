@@ -1,5 +1,11 @@
 # Change Log
 
+## 0.0.36
+
+### Patch Changes
+
+- 统一配置读取,升级支持关闭api校验
+
 ## 0.0.34
 
 ### Patch Changes

@@ -1,4 +1,5 @@
 packages:
+  - .
   - src/server
   - src/webview
 

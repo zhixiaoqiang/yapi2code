@@ -1,8 +1,7 @@
 {
   "name": "yapi-to-code",
   "displayName": "Yapi to Code",
-  "version": "0.0.34",
-  "private": true,
+  "version": "0.0.36",
   "description": "基于 YApi 生成 ts/dart/...",
   "categories": [
     "Snippets",
@@ -20,6 +19,7 @@
   "publisher": "zhixiaoqiang",
   "main": "./dist/extension.js",
   "workspaces": [
+    "./",
     "src/server",
     "src/webview"
   ],
@@ -125,11 +125,13 @@
           "type": "string",
           "enum": [
             "outerFunction",
-            "fetchMethodGeneric"
+            "fetchMethodGeneric",
+            "null"
           ],
           "enumDescriptions": [
             "类型将会放置在外层函数：Promise<T>",
-            "类型将会放置在请求方法的泛型中：post<T>"
+            "类型将会放置在请求方法的泛型中：post<T>",
+            "不进行校验"
           ],
           "default": "outerFunction",
           "markdownDescription": "`resType` 放置的位置是外层的 `Promise<T>` 还是作为请求方法的泛型 `post<T>`",
@@ -237,7 +239,7 @@
     "@types/glob": "^9.0.0",
     "@types/mocha": "^10.0.1",
     "@types/node": "^22.17.0",
-    "@types/vscode": "^1.102.0",
+    "@types/vscode": "^1.99.0",
     "@typescript-eslint/eslint-plugin": "^8.38.0",
     "@typescript-eslint/parser": "^8.38.0",
     "@vscode/test-electron": "^2.5.2",
@@ -267,7 +269,7 @@
   "engines": {
     "node": ">=16.17.0",
     "npm": ">=8.15.0",
-    "vscode": "^1.102.0"
+    "vscode": "^1.99.0"
   },
   "icon": "dist/assets/logo.png"
 }

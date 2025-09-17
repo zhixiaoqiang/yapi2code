@@ -11,7 +11,7 @@ import {
 } from 'vscode-languageclient/node'
 import { debugVscodeApi } from '@/debug'
 
-import { MAIN_MSG } from '../constant/msg'
+import { MAIN_MSG, MsgType } from '../constant/msg'
 import { getApiDetail, getDir, searchApi } from '../services/api'
 import Dove from '../utils/dove'
 import { Client_Server_MsgTYpe } from '../utils/types'
@@ -66,6 +66,7 @@ function clientRun(): [LanguageClient, Dove] {
   // 启动客户端，也会启动服务器
   client.start().then(async () => {
     debugVscodeApi('client ready')
+    console.log('yapi2code client ready')
 
     client.onNotification(MAIN_MSG, (data: any) => {
       dove.receiveMessage(data)
@@ -79,6 +80,17 @@ function clientRun(): [LanguageClient, Dove] {
         })
       },
     )
+
+    // 推送一次合并配置，并监听配置变化自动推送
+    async function pushMergedConfig() {
+      const { getConfiguration } = await import('../common/vscodeapi')
+      const config = await getConfiguration()
+      dove.sendMessage(MsgType.CONFIG_UPDATED, config)
+    }
+    await pushMergedConfig()
+
+    const { watchYapiConfiguration } = await import('../common/vscodeapi')
+    watchYapiConfiguration(pushMergedConfig)
   })
 
   return [client, dove]
