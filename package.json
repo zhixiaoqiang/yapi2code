@@ -1,8 +1,7 @@
 {
   "name": "yapi-to-code",
   "displayName": "Yapi to Code",
-  "version": "0.0.34",
-  "private": true,
+  "version": "0.0.35",
   "description": "基于 YApi 生成 ts/dart/...",
   "categories": [
     "Snippets",
@@ -20,6 +19,7 @@
   "publisher": "zhixiaoqiang",
   "main": "./dist/extension.js",
   "workspaces": [
+    "./",
     "src/server",
     "src/webview"
   ],
