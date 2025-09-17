@@ -78,8 +78,6 @@ function getApiNode(node: FunctionNode, config?: YapiConfig): false | FunctionSt
   // 获取参数节点
   const paramNodes = getTheChildNode(node, isParameter)
 
-  console.log('=======> config?.responseTypePosition:', config?.responseTypePosition)
-
   // 参数大于一的时候不是个正常的接口传参，所以直接返回
   if (paramNodes.length > 1) {
     return false

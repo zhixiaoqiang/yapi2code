@@ -37,7 +37,7 @@ console.log('server init')
 
 // 创建文档集合对象，用于映射到实际文档
 const documents: TextDocuments<TextDocument> = new TextDocuments(TextDocument)
-
+/** @deprecated 计划废弃, 统一采用从client读取配置 */
 let hasConfigurationCapability = false
 
 connection.onInitialize((params: InitializeParams) => {
@@ -46,8 +46,6 @@ connection.onInitialize((params: InitializeParams) => {
   hasConfigurationCapability = !!(
     capabilities.workspace && !!capabilities.workspace.configuration
   )
-
-  console.log('=======> hasConfigurationCapability:', hasConfigurationCapability)
 
   const hasCodeActionLiteralsCapability = !!(
     capabilities.textDocument
@@ -126,12 +124,21 @@ documents.onDidChangeContent((change) => {
   validateTextDocument(change.document)
 })
 
-// 设置
+/** @deprecated 计划废弃, 统一采用从client读取配置 */
 const defaultSettings: YapiConfig = { responseType: '' }
+/** @deprecated 计划废弃, 统一采用从client读取配置 */
 let globalSettings: YapiConfig = defaultSettings
+/** 客户端推送的合并配置 */
+let mergedSettings: YapiConfig | null = null
 
 // Cache the settings of all open documents
 const documentSettings: Map<string, Thenable<YapiConfig>> = new Map()
+
+/** 接收客户端推送的合并配置 */
+dove.subscribe(MsgType.CONFIG_UPDATED, (cfg: YapiConfig) => {
+  mergedSettings = cfg
+  documents.all().forEach(validateTextDocument)
+})
 
 connection.onDidChangeConfiguration((change) => {
   if (hasConfigurationCapability) {
@@ -149,6 +156,10 @@ connection.onDidChangeConfiguration((change) => {
 })
 
 function getDocumentSettings(resource: string): Thenable<YapiConfig> {
+  // 优先使用客户端推送的合并配置
+  if (mergedSettings) {
+    return Promise.resolve(mergedSettings)
+  }
   if (!hasConfigurationCapability) {
     return Promise.resolve(globalSettings)
   }

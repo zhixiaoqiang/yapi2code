@@ -9,6 +9,7 @@ import process from 'node:process'
 import { pathExists } from 'fs-extra'
 import {
   commands,
+  RelativePattern,
   Uri,
   window,
   workspace,
@@ -28,7 +29,6 @@ export async function getConfiguration() {
   }
   try {
     const projectConfig = await getProjectConfig()
-    console.log('=======> projectConfig:', projectConfig)
 
     Object.assign(mergeConfig, projectConfig)
   }
@@ -49,10 +49,32 @@ export function registerCommand(
 
 export const { onDidChangeConfiguration } = workspace
 
+export function watchYapiConfiguration(onChange: () => any) {
+  const disposes: Disposable[] = []
+  disposes.push(
+    workspace.onDidChangeConfiguration((e) => {
+      if (e.affectsConfiguration('yapi')) {
+        onChange()
+      }
+    }),
+  )
+  getProjectRoot().then((root) => {
+    const pattern = new RelativePattern(root, CONFIG_FILE_NAME)
+    const watcher = workspace.createFileSystemWatcher(pattern)
+    disposes.push(watcher)
+    watcher.onDidCreate(onChange)
+    watcher.onDidChange(onChange)
+    watcher.onDidDelete(onChange)
+  })
+  return {
+    dispose() {
+      disposes.forEach(d => d.dispose())
+    },
+  }
+}
+
 export function isVirtualWorkspace(): boolean {
-  const isVirtual
-		= workspace.workspaceFolders
-		  && workspace.workspaceFolders.every(f => f.uri.scheme !== 'file')
+  const isVirtual = workspace.workspaceFolders && workspace.workspaceFolders.every(f => f.uri.scheme !== 'file')
   return !!isVirtual
 }
 
