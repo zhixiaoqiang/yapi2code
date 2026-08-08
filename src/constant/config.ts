@@ -24,6 +24,8 @@ export enum ResponseTypePositionEnum {
   OUTER_FUNCTION = 'outerFunction',
   /** 类型将会放置在请求方法的泛型中：post<T> */
   FETCH_METHOD_GENERIC = 'fetchMethodGeneric',
+  /** 关闭 responseTypePosition 功能 */
+  NONE = 'none',
 }
 
 export enum ConfigKeyEnum {

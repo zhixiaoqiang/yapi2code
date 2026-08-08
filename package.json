@@ -125,11 +125,13 @@
           "type": "string",
           "enum": [
             "outerFunction",
-            "fetchMethodGeneric"
+            "fetchMethodGeneric",
+            "none"
           ],
           "enumDescriptions": [
             "类型将会放置在外层函数：Promise<T>",
-            "类型将会放置在请求方法的泛型中：post<T>"
+            "类型将会放置在请求方法的泛型中：post<T>",
+            "关闭 responseTypePosition 功能"
           ],
           "default": "outerFunction",
           "markdownDescription": "`resType` 放置的位置是外层的 `Promise<T>` 还是作为请求方法的泛型 `post<T>`",
