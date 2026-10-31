@@ -53,6 +53,25 @@ Yapi To Code 对文档中未定义参数类型或返回值类型的接口进行�
 
 Yapi To Code 还提供了接口预览的功能，可以通过搜索选择接口对接口类型进行预览，然后把类型复制到项目中。
 
+## CLI 查询
+
+仓库同时提供独立的 `yapi-to-code-cli` npm 包，用于给 agent 或自动化脚本查询 YApi 文档。CLI 只返回结构化接口数据，不负责生成业务代码，调用方可以结合目标项目自行决定生成方式。
+
+```bash
+pnpm --filter yapi-to-code-cli test
+npm install -g yapi-to-code-cli
+
+export YAPI_HOST=https://yapi.example.com
+export YAPI_USERNAME=your-account
+export YAPI_PASSWORD=your-password
+yapi-cli config init
+yapi-cli login
+yapi-cli project tree --project-id 1
+yapi-cli api get --api-id 100
+```
+
+项目结构和接口详情会写入用户级缓存。每次查询优先请求 YApi，远程失败时返回缓存数据，并在 JSON 中标记 `source: "cache"`。
+
 <img src="https://qnm.hunliji.com/FtK9IFJlRvKdPCA4jLNoEXs1xyKO" width="800" alt=""/>
 
 ##### 新窗口中打开

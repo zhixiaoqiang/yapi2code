@@ -20,6 +20,7 @@
   "publisher": "zhixiaoqiang",
   "main": "./dist/extension.js",
   "workspaces": [
+    "packages/yapi-cli",
     "src/server",
     "src/webview"
   ],
@@ -28,6 +29,8 @@
     "build:all": "pnpm build && pnpm build:webview && pnpm build:server",
     "build:server": "cd src/server && pnpm build",
     "build:webview": "cd src/webview && pnpm build",
+    "publish:cli": "pnpm --filter yapi-to-code-cli publish --registry=https://registry.npmjs.org",
+    "test:cli": "pnpm --filter yapi-to-code-cli test",
     "commit": "git-cz",
     "compile-tests": "tsc -p . --outDir out",
     "preinstall": "npx only-allow pnpm",

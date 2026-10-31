@@ -1,0 +1,29 @@
+{
+  "name": "yapi-to-code-cli",
+  "version": "0.1.0",
+  "description": "Query YApi documents for agents and automation",
+  "type": "module",
+  "bin": {
+    "yapi-cli": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "skills",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^8.7.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhixiaoqiang/yapi2code.git",
+    "directory": "packages/yapi-cli"
+  },
+  "license": "MIT"
+}
